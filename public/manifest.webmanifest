@@ -1,0 +1,12 @@
+{
+  "name": "BeamNG Companion",
+  "short_name": "Companion",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#060912",
+  "theme_color": "#060912",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

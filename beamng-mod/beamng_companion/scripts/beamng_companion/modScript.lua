@@ -1,0 +1,3 @@
+-- Run by BeamNG's mod manager when this mod is mounted. 'manual' keeps the extension loaded across level changes;
+-- the mod manager loads every 'manual' extension right after the modScripts.
+setExtensionUnloadMode('beamngCompanion', 'manual')
