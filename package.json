@@ -1,14 +1,14 @@
 {
-  "name": "beamng-companion",
+  "name": "sightseer",
   "version": "0.1.0",
-  "description": "Local infotainment-style companion for BeamNG.Earth: live telemetry over OutGauge UDP, nearby place lookups, and local internet radio, served to any device on your LAN.",
+  "description": "Sightseer: a tablet companion for BeamNG.Earth that shows where you are driving in the real world: live telemetry over OutGauge UDP, nearby place lookups, and local internet radio, served to any device on your LAN.",
   "license": "MIT",
   "author": "Alfredo Avalos",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aavalos41/beamng-companion.git"
+    "url": "https://github.com/aavalos41/sightseer.git"
   },
-  "homepage": "https://github.com/aavalos41/beamng-companion",
+  "homepage": "https://github.com/aavalos41/sightseer",
   "type": "module",
   "main": "server.js",
   "scripts": {

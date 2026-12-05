@@ -24,9 +24,9 @@ const EARTH_LASTPOS_FILE = process.env.BEAMNG_EARTH_LASTPOS
 const LIVE_STALE_MS = 10_000; // live feed silent this long -> the saved-position file may take over again
 const RADIO_BROWSER_BASE = 'https://de1.api.radio-browser.info/json';
 const PKG = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
-const REPO_URL = 'https://github.com/aavalos41/beamng-companion';
+const REPO_URL = 'https://github.com/aavalos41/sightseer';
 // Nominatim's and Wikimedia's usage policies ask every app to identify itself with a contact point
-const USER_AGENT = `beamng-companion/${PKG.version} (+${REPO_URL})`;
+const USER_AGENT = `sightseer/${PKG.version} (+${REPO_URL})`;
 // Optional "Support" link shown in Settings > About; hidden while empty
 const DONATE_URL = process.env.DONATE_URL || '';
 
@@ -516,7 +516,7 @@ app.get('/api/connect-qr.svg', async (req, res) => {
   res.type('image/svg+xml').set('Cache-Control', 'no-store').send(svgText);
 });
 
-// `--open` (used by "Start Companion.bat"): show the page with the tablet QR code on this PC
+// `--open` (used by "Start Sightseer.bat"): show the page with the tablet QR code on this PC
 const OPEN_BROWSER = process.argv.includes('--open');
 const SETTINGS_URL = `http://localhost:${HTTP_PORT}/#page=settings`;
 function openBrowser(url) {
@@ -527,7 +527,7 @@ function openBrowser(url) {
 
 server.on('error', (err) => {
   if (err.code !== 'EADDRINUSE') throw err;
-  console.log(`\nPort ${HTTP_PORT} is already in use: the companion is probably running already (in another window).`);
+  console.log(`\nPort ${HTTP_PORT} is already in use: Sightseer is probably running already (in another window).`);
   console.log(`Open ${SETTINGS_URL} to use it, or close that window first.`);
   if (OPEN_BROWSER) openBrowser(SETTINGS_URL);
   process.exitCode = 1;
@@ -537,7 +537,7 @@ server.on('error', (err) => {
 server.listen(HTTP_PORT, '0.0.0.0', async () => {
   const urls = lanUrls();
   console.log('');
-  console.log(`BeamNG companion ${PKG.version}`);
+  console.log(`Sightseer ${PKG.version}, for BeamNG.Earth`);
   console.log(`  On this PC:          http://localhost:${HTTP_PORT}`);
   if (OPEN_BROWSER) openBrowser(SETTINGS_URL);
   if (!urls.length) {

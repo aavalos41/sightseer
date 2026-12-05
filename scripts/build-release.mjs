@@ -1,4 +1,4 @@
-// Builds the no-setup Windows download: dist/beamng-companion-v<version>-windows.zip
+// Builds the no-setup Windows download: dist/sightseer-v<version>-windows.zip
 //
 // The zip holds the app, its dependencies, a portable copy of the official Node.js
 // (checked against nodejs.org's published SHA-256) and two double-click launchers,
@@ -17,7 +17,7 @@ const NODE_DIST = `node-v${NODE_VERSION}-win-x64`;
 
 const DIST = path.join(ROOT, 'dist');
 const CACHE = path.join(DIST, 'cache'); // downloads only: nothing in here is run until its checksum matches
-const NAME = 'beamng-companion';
+const NAME = 'sightseer';
 const STAGE = path.join(DIST, 'stage', NAME);
 const ZIP = path.join(DIST, `${NAME}-v${PKG.version}-windows.zip`);
 
@@ -56,26 +56,26 @@ async function fetchNode() {
 }
 
 const START_BAT = `@echo off
-title BeamNG companion
+title Sightseer
 cd /d "%~dp0"
-echo Starting the BeamNG companion. Keep this window open while you play; close it to stop.
+echo Starting Sightseer. Keep this window open while you play; close it to stop.
 echo.
 "node\\node.exe" server.js --open
 if errorlevel 1 pause
 `;
 
 const MOD_BAT = `@echo off
-title BeamNG companion - install the in-game add-on
+title Sightseer - install the in-game add-on
 cd /d "%~dp0"
 "node\\node.exe" install-mod.js
 echo.
 pause
 `;
 
-const START_HERE = `BeamNG companion ${PKG.version}
-=========================
+const START_HERE = `Sightseer ${PKG.version}, for BeamNG.Earth
+======================================
 
-1. Double-click "Start Companion.bat".
+1. Double-click "Start Sightseer.bat".
    A browser tab opens with a QR code. Scan it with your tablet or phone
    (it must be on the same WiFi as this PC).
    If Windows asks about Node.js and the firewall, allow it on PRIVATE networks.
@@ -87,7 +87,7 @@ const START_HERE = `BeamNG companion ${PKG.version}
 3. For live position (about once a second instead of once a minute),
    double-click "Install BeamNG mod.bat" once, then restart BeamNG.
 
-Keep the "Start Companion" window open while you play. Close it to stop.
+Keep the "Start Sightseer" window open while you play. Close it to stop.
 
 More help, source code and updates: ${PKG.homepage}
 Licence: MIT (see LICENSE). Node.js is included under its own licence (node\\LICENSE).
@@ -114,7 +114,7 @@ async function main() {
   fs.renameSync(path.join(unpack, NODE_DIST, 'LICENSE'), path.join(STAGE, 'node', 'LICENSE'));
   fs.rmSync(unpack, { recursive: true, force: true });
 
-  fs.writeFileSync(path.join(STAGE, 'Start Companion.bat'), crlf(START_BAT));
+  fs.writeFileSync(path.join(STAGE, 'Start Sightseer.bat'), crlf(START_BAT));
   fs.writeFileSync(path.join(STAGE, 'Install BeamNG mod.bat'), crlf(MOD_BAT));
   fs.writeFileSync(path.join(STAGE, 'START HERE.txt'), crlf(START_HERE));
 

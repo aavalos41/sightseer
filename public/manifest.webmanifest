@@ -1,6 +1,6 @@
 {
-  "name": "BeamNG Companion",
-  "short_name": "Companion",
+  "name": "Sightseer for BeamNG.Earth",
+  "short_name": "Sightseer",
   "start_url": "/",
   "display": "fullscreen",
   "orientation": "landscape",

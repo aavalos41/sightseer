@@ -1,15 +1,15 @@
--- beamngCompanion: sends the player's real-world position to the companion app over UDP.
+-- sightseer: sends the player's real-world position to the Sightseer app over UDP.
 --
 -- Reads BeamNG.Earth's public modding API (beamngEarth_api, "Modding API v1": api.pose() gives lat / lon / heading /
--- speed) once per SEND_EVERY_S and fires one small JSON datagram at the companion server. Fire-and-forget: nothing is
--- received, nothing blocks the frame, and if the companion isn't running the packets simply go nowhere.
+-- speed) once per SEND_EVERY_S and fires one small JSON datagram at the Sightseer server. Fire-and-forget: nothing is
+-- received, nothing blocks the frame, and if Sightseer isn't running the packets simply go nowhere.
 --
--- Optional settings in <BeamNG user folder>/current/settings/beamngCompanion.json, e.g. when the companion runs on
+-- Optional settings in <BeamNG user folder>/current/settings/sightseer.json, e.g. when Sightseer runs on
 -- another PC:  { "host": "192.168.1.50", "port": 4445, "intervalS": 1 }
 
 local M = {}
 
-local SETTINGS_FILE = '/settings/beamngCompanion.json'
+local SETTINGS_FILE = '/settings/sightseer.json'
 local host, port = '127.0.0.1', 4445
 local sendEvery = 1.0
 
@@ -30,7 +30,7 @@ end
 local function openSocket()
   local ok, socket = pcall(require, 'socket')
   if not ok or type(socket) ~= 'table' then
-    if not warned then log('W', 'beamngCompanion', 'luasocket not available: no live position'); warned = true end
+    if not warned then log('W', 'sightseer', 'luasocket not available: no live position'); warned = true end
     return nil
   end
   local s = socket.udp()
@@ -83,7 +83,7 @@ end
 
 function M.onExtensionLoaded()
   loadSettings()
-  log('I', 'beamngCompanion', string.format('sending BeamNG.Earth position to %s:%d every %.1fs', host, port, sendEvery))
+  log('I', 'sightseer', string.format('sending BeamNG.Earth position to %s:%d every %.1fs', host, port, sendEvery))
 end
 
 function M.onUpdate(dtReal)

@@ -1,15 +1,20 @@
-# BeamNG companion (prototype)
+# Sightseer, for BeamNG.Earth
 
-A local "infotainment head unit" that runs on its own PC/laptop and is reachable from
-any device on the same WiFi — a tablet, phone, second laptop — without touching
-BeamNG's own window (which is what this exists to avoid: BeamNG minimising itself
-when you click onto another monitor).
+A tablet companion for the BeamNG.Earth mod that tells you where you're
+really driving: the town, region and country you're in, what Wikipedia says about
+them, the interesting places within 10 km (with distance and direction from the car),
+photos taken nearby, and the local radio stations. Your speed, gear and fuel are
+there too.
+
+It runs on the gaming PC and shows on any tablet, phone or laptop on the same WiFi,
+so you never have to click away from BeamNG's window, and BeamNG doesn't minimise
+itself when you do.
 
 ## Download and run (Windows, nothing to install)
 
-1. Download `beamng-companion-v….-windows.zip` from the
-   [latest release](https://github.com/aavalos41/beamng-companion/releases/latest) and extract it anywhere.
-2. Double-click **Start Companion.bat**. A browser tab opens with a QR code: scan it
+1. Download `sightseer-v….-windows.zip` from the
+   [latest release](https://github.com/aavalos41/sightseer/releases/latest) and extract it anywhere.
+2. Double-click **Start Sightseer.bat**. A browser tab opens with a QR code: scan it
    with your tablet or phone (on the same WiFi as the PC). If Windows asks about
    Node.js and the firewall, allow it on **private networks**. If SmartScreen says it
    protected your PC, choose *More info* → *Run anyway*.
@@ -17,7 +22,7 @@ when you click onto another monitor).
 4. Optional, for live position about once a second: double-click
    **Install BeamNG mod.bat** once, then restart BeamNG.
 
-Keep the Start Companion window open while you play; close it to stop. The zip
+Keep the Start Sightseer window open while you play; close it to stop. The zip
 includes the official Node.js for Windows, so there's nothing else to install.
 
 ## What works right now
@@ -59,13 +64,13 @@ Three sources, best first. The UI shows which one is in use.
 1. **Live (about once a second)**: the small add-on mod in `beamng-mod/` reads
    BeamNG.Earth's own public modding API (`beamngEarth_api.pose()`) and sends
    lat/lon/heading over UDP to port `4445`. Install it with `npm run install-mod`,
-   then restart BeamNG or press Ctrl+L to reload Lua. If the companion runs on a different PC, create
-   `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\settings\beamngCompanion.json`
-   with `{ "host": "<companion PC's IP>", "port": 4445 }`.
+   then restart BeamNG or press Ctrl+L to reload Lua. If Sightseer runs on a different PC, create
+   `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\settings\sightseer.json`
+   with `{ "host": "<Sightseer PC's IP>", "port": 4445 }`.
 2. **Zero install (about once a minute)**: BeamNG.Earth already saves the car's
    position to `settings\beamngEarth_lastpos.json` every 60 s once it has moved 100 m,
    and instantly on teleport and on exit. The server watches that file, so
-   location works even without the add-on, as long as the companion runs on the
+   location works even without the add-on, as long as Sightseer runs on the
    same PC as the game.
 3. **Manual**: paste anything like `8.924, -78.401`, `8.924 N 78.401 W`,
    `8°55'26"N 78°24'04"W`, or a Google Maps / OpenStreetMap link. The next
@@ -116,7 +121,7 @@ Environment variables (optional):
 - `public/` — the head-unit UI (plain HTML/CSS/JS, no build step). Skins are CSS
   variables under `[data-skin="…"]` at the top of `style.css`; add one there and to
   `SKINS` in `app.js`. `coords.js` is the manual-entry parser.
-- `beamng-mod/beamng_companion/` — the in-game add-on that sends live position (installed by `npm run install-mod`)
+- `beamng-mod/sightseer/` — the in-game add-on that sends live position (installed by `npm run install-mod`)
 - `scripts/build-release.mjs` — `npm run build:release` makes the no-setup Windows zip in `dist/`:
   the app, its dependencies, the official Node.js (checked against nodejs.org's SHA-256)
   and the two launchers. Bump `version` in `package.json` first, then attach the zip to a
