@@ -10,6 +10,24 @@ It runs on the gaming PC and shows on any tablet, phone or laptop on the same Wi
 so you never have to click away from BeamNG's window, and BeamNG doesn't minimise
 itself when you do.
 
+![Sightseer on a tablet beside the PC running BeamNG.Earth, showing the Wikipedia article for Church Rock, Arizona, near where the car is parked](docs/screenshots/setup.jpg)
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20Sightseer-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/funwithalf)
+
+## Screenshots
+
+Driving around Edinburgh in BeamNG.Earth…
+
+![A car parked on a hill above Edinburgh in BeamNG.Earth, at dusk](docs/screenshots/in-game-edinburgh.jpg)
+
+…and what Sightseer shows on the tablet meanwhile:
+
+| Drive | Explore |
+| --- | --- |
+| ![Drive screen: speed, gear, fuel, the Wikipedia summary for the City of Edinburgh and the nearest places of interest](docs/screenshots/drive.jpg) | ![Explore screen: town, region and country chips, the Edinburgh article with nearby Commons photos, and places within 10 km with distance and direction](docs/screenshots/explore.jpg) |
+| **Radio** | **Settings** |
+| ![Radio screen: a grid of local UK radio stations, with Heart 80s playing](docs/screenshots/radio.jpg) | ![Settings screen: the Night, Retro, Sport and Day skins, full screen, speed units, Wikipedia language and location](docs/screenshots/settings.jpg) |
+
 ## Download and run (Windows, nothing to install)
 
 1. Download `sightseer-v….-windows.zip` from the
@@ -112,7 +130,7 @@ Environment variables (optional):
 - `OUTGAUGE_PORT` — must match the port set in BeamNG's OutGauge settings (default `4444`)
 - `POSITION_PORT` — UDP port the add-on sends live position to (default `4445`)
 - `BEAMNG_EARTH_LASTPOS` — path to BeamNG.Earth's `beamngEarth_lastpos.json`, if not in the default place
-- `DONATE_URL` — optional "Support development" link shown under Settings → About
+- `DONATE_URL` — the "Support development" link under Settings → About (default: the Ko-fi page; set it empty to hide the link)
 
 ## Where things live
 
@@ -147,6 +165,12 @@ Environment variables (optional):
   covers. Needs the add-on to take requests, not only send position.
 - Swap the plain `<audio>` element for something with retry/backoff, since
   internet radio streams drop occasionally.
+
+## Support
+
+Sightseer is free and always will be. If it adds something to your drives and
+you'd like to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/funwithalf).
+It's entirely optional, and bug reports and ideas in the issues help just as much.
 
 ## Licence, data and credits
 
