@@ -28,7 +28,7 @@ const REPO_URL = 'https://github.com/aavalos41/sightseer';
 // Nominatim's and Wikimedia's usage policies ask every app to identify itself with a contact point
 const USER_AGENT = `sightseer/${PKG.version} (+${REPO_URL})`;
 // Optional "Support" link shown in Settings > About; hidden while empty
-const DONATE_URL = process.env.DONATE_URL || '';
+const DONATE_URL = process.env.DONATE_URL ?? 'https://ko-fi.com/funwithalf';
 
 // ---- shared state -------------------------------------------------------
 let lastTelemetry = null;
